@@ -23,3 +23,9 @@ Windows workflow consumes the release's corresponding-source ZIP, verifies its S
 Banner artwork uses built-in image generation, based on the native editor's material/color identity; generation prompt and provenance are in `docs/banner-provenance.json`. Screenshots show the actual native plugin, not generated UI. Page-source license: AGPLv3; third-party notices accompany the plugin downloads.
 
 Windows CI builds the explicit `FractalRecall_VST3`, `FractalRecall_Standalone`, `FractalTests` and `FractalProcessorTests` targets. The local macOS screenshot helper (`FractalPreview`) has a console-style entry point and is intentionally outside the Windows shipping build.
+
+## Notarized Mac plugin release — 27 October 2026
+
+AU/VST3 download: https://github.com/tomislavrupic/FRACTAL-RECALL/releases/download/notarized-2026-10-27/FRACTAL-RECALL-0.3.0-macOS-arm64-Notarized-2026-10-27.zip
+
+This release contains the signed, Apple-notarized plugin bundles with stapled tickets. Standalone apps are not part of this Mac plugin ZIP. Save your session, back up previous copies, install whole bundles and restart/rescan your DAW. Existing Windows downloads and artwork remain available.
