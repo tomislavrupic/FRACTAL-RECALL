@@ -1,18 +1,56 @@
 {
-  "version": "0.3.0",
-  "empty_git_directories_retained": true,
-  "clean_extraction_JUCE_revision": "2cdfca8feb300fb424002ba2c2751569e5bacb64",
-  "external_validator_excluded": true,
-  "packages": [
+  "version": "0.5.0",
+  "release": "https://github.com/tomislavrupic/FRACTAL-RECALL/releases/tag/v0.5.0",
+  "JUCE": "2cdfca8feb300fb424002ba2c2751569e5bacb64",
+  "macOS": {
+    "arch": "arm64",
+    "minimumTarget": "12.0",
+    "signed": true,
+    "notarized": true,
+    "stapled": true,
+    "programsCompared": 20
+  },
+  "windowsRun": "51642657643",
+  "assets": [
     {
-      "path": "/Users/thecore/Documents/00 Pixel Records Studio/FRACTAL RECALL/dist/local/FRACTAL-RECALL-0.3.0-source.zip",
-      "sha256": "07628ab996040f437520887231ac5bf45b0eba0cd3b7d24a90c864773100f0e6",
-      "archive_integrity": true
+      "name": "FRACTAL-RECALL-0.5.0-AU-Presets.zip",
+      "size": 7919,
+      "sha256": "3803c615203467eef490fe926d0925bbd0c25a9ff783ab51c3b3be9b482871c7"
     },
     {
-      "path": "/Users/thecore/Documents/00 Pixel Records Studio/FRACTAL RECALL/dist/local/FRACTAL-RECALL-0.3.0-macOS-arm64.zip",
-      "sha256": "16ba7d1fd1de4de95d93f4ddbe66523d500fb28bf9266627b82911c8d2e540a6",
-      "archive_integrity": true
+      "name": "FRACTAL-RECALL-0.5.0-Guru.mp4",
+      "size": 49106017,
+      "sha256": "d4abc9945ebfde97f8e2f0b30b9a26430e3727ca093306a9c44d116311271fbe"
+    },
+    {
+      "name": "FRACTAL-RECALL-0.5.0-Source-Hotline.mp4",
+      "size": 59859024,
+      "sha256": "f6921298ddc9ad42952b5a262bf11f86d44b5c62f934a1b84bc3e578e247e59f"
+    },
+    {
+      "name": "FRACTAL-RECALL-0.5.0-Source-Hotline.wav",
+      "size": 10411394,
+      "sha256": "c017901dcfe4355f6192b94c309b4ff4e020ceb8a6c8078c4b9fd6c8661429ed"
+    },
+    {
+      "name": "FRACTAL-RECALL-0.5.0-Windows-x64.zip",
+      "size": 4605387,
+      "sha256": "3d8c78576cfa1d89db94c2aaf82e06b300ba33948ce7d2bc48ec2a90623bec36"
+    },
+    {
+      "name": "FRACTAL-RECALL-0.5.0-macOS-arm64.zip",
+      "size": 11586720,
+      "sha256": "258a54638e50cc04fb828f98747c26b58dceb6c23ccc873798d954b810e55eca"
+    },
+    {
+      "name": "FRACTAL-RECALL-0.5.0-source.zip",
+      "size": 45349102,
+      "sha256": "e7436d7f313e250e9f11d98e8e879a6da9cf9c5360602e0fb93c7d0effb3e148"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "size": 714,
+      "sha256": "99b6b13a61825a441c93ae00777fcef3f8723be7d055d187e4fc3bef28d077cc"
     }
   ]
 }

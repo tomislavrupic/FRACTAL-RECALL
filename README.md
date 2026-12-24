@@ -9,7 +9,7 @@ A free stereo delay by Pixel Records. Choose four vowels and let each repeat tak
 ## Downloads
 
 - [Mac 0.5.0](https://github.com/tomislavrupic/FRACTAL-RECALL/releases/download/v0.5.0/FRACTAL-RECALL-0.5.0-macOS-arm64.zip) for Apple Silicon, macOS 12+. AU, VST3 and standalone app. All three are signed, Apple notarized and stapled.
-- [Windows 0.5.0 build in progress](https://github.com/tomislavrupic/FRACTAL-RECALL/actions/runs/51642657643). [Windows 0.3.0](https://github.com/tomislavrupic/FRACTAL-RECALL/releases/download/v0.3.0/FRACTAL-RECALL-0.3.0-Windows-x64.zip) remains available without the new mode.
+- [Windows 0.5.0](https://github.com/tomislavrupic/FRACTAL-RECALL/releases/download/v0.5.0/FRACTAL-RECALL-0.5.0-Windows-x64.zip) for Intel and AMD x64. VST3 and standalone app. The Windows build is unsigned.
 - [Complete 0.5.0 plugin source](https://github.com/tomislavrupic/FRACTAL-RECALL/releases/download/v0.5.0/FRACTAL-RECALL-0.5.0-source.zip) including the build instructions, JUCE 8.0.14, HRIR data and license notices.
 
 This repository contains the landing page and release workflow. The plugin source is attached separately to each binary release under AGPLv3. The automatic GitHub source archives cover this website repository.
