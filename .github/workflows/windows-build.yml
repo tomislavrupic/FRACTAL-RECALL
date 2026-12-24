@@ -4,22 +4,44 @@ on:
 permissions:
   contents: read
 jobs:
-  windows:
-    runs-on: windows-2022
-    timeout-minutes: 45
+  source:
+    # Draft assets require push access. Keep it confined to this fetch, with
+    # no checkout and no execution of code from the release.
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v6
-      - name: Fetch exact corresponding source
-        shell: pwsh
+      - name: Fetch and verify the corresponding source
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download v0.3.0 --repo $env:GITHUB_REPOSITORY --pattern FRACTAL-RECALL-0.3.0-source.zip --dir incoming
-          if ($LASTEXITCODE -ne 0) { throw 'Source download failed' }
-          $actual = (Get-FileHash incoming/FRACTAL-RECALL-0.3.0-source.zip -Algorithm SHA256).Hash.ToLower()
-          if ($actual -ne '07628ab996040f437520887231ac5bf45b0eba0cd3b7d24a90c864773100f0e6') { throw 'Corresponding-source checksum mismatch' }
-          Expand-Archive incoming/FRACTAL-RECALL-0.3.0-source.zip incoming/source
-          $source = (Resolve-Path incoming/source/FRACTAL-RECALL-0.3.0-source).Path
+          gh release download v0.5.0 --repo "$GITHUB_REPOSITORY" --pattern FRACTAL-RECALL-0.5.0-source.zip
+          echo 'e7436d7f313e250e9f11d98e8e879a6da9cf9c5360602e0fb93c7d0effb3e148  FRACTAL-RECALL-0.5.0-source.zip' | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-source
+          path: FRACTAL-RECALL-0.5.0-source.zip
+          compression-level: 0
+          retention-days: 1
+  windows:
+    needs: source
+    runs-on: windows-2022
+    timeout-minutes: 45
+    env:
+      CL: /utf-8
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-source
+          path: incoming
+      - name: Check archive and JUCE revision
+        shell: pwsh
+        run: |
+          $actual = (Get-FileHash incoming/FRACTAL-RECALL-0.5.0-source.zip -Algorithm SHA256).Hash.ToLower()
+          if ($actual -ne 'e7436d7f313e250e9f11d98e8e879a6da9cf9c5360602e0fb93c7d0effb3e148') { throw 'Corresponding-source checksum mismatch' }
+          Expand-Archive incoming/FRACTAL-RECALL-0.5.0-source.zip incoming/source
+          $source = (Resolve-Path incoming/source/FRACTAL-RECALL-0.5.0-source).Path
           "SOURCE_DIR=$source" | Out-File -FilePath $env:GITHUB_ENV -Append
           $revision = git -C "$source/third_party/JUCE" rev-parse HEAD
           if ($revision.Trim() -ne '2cdfca8feb300fb424002ba2c2751569e5bacb64') { throw 'JUCE revision mismatch' }
@@ -39,6 +61,7 @@ jobs:
         shell: pwsh
         run: |
           Invoke-WebRequest 'https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip' -OutFile pluginval.zip
+          if ((Get-FileHash pluginval.zip -Algorithm SHA256).Hash.ToLower() -ne 'c08e61ce3b96db41636f8ec7e76f4c7e2c13ebdac7fa1b5a1f52b4f32ec715ab') { throw 'Unexpected pluginval download' }
           Expand-Archive pluginval.zip validator
           $validator = Get-ChildItem validator -Recurse -Filter pluginval.exe | Select-Object -First 1
           if (-not $validator) { throw 'Validator not found' }
@@ -48,21 +71,28 @@ jobs:
       - name: Package validated binaries and evidence
         shell: pwsh
         run: |
-          $folder = 'FRACTAL-RECALL-0.3.0-Windows-x64'
+          $folder = 'FRACTAL-RECALL-0.5.0-Windows-x64'
           New-Item -ItemType Directory -Path "release/$folder" -Force
           Copy-Item 'build-win/FractalRecall_artefacts/Release/VST3/FRACTAL RECALL.vst3' "release/$folder/" -Recurse
           Copy-Item 'build-win/bin/FRACTAL RECALL.exe' "release/$folder/"
           Copy-Item "$env:SOURCE_DIR/LICENSE","$env:SOURCE_DIR/THIRD_PARTY_NOTICES.md" "release/$folder/"
-          Copy-Item "$env:SOURCE_DIR/Assets/HRIR" "release/$folder/HRIR-NOTICES" -Recurse
+          New-Item -ItemType Directory -Force -Path "release/$folder/Assets/HRIR","release/$folder/docs" | Out-Null
+          Copy-Item "$env:SOURCE_DIR/Assets/HRIR/LICENSE.txt","$env:SOURCE_DIR/Assets/HRIR/NOTICE.txt","$env:SOURCE_DIR/Assets/HRIR/manifest.json" "release/$folder/Assets/HRIR/"
+          Copy-Item "$env:SOURCE_DIR/docs/third-party" "release/$folder/docs/" -Recurse
+          foreach ($item in 'docs/third-party/MonkSynth-LICENSE.txt','docs/third-party/JUCE/VST3-SDK-MIT.txt','Assets/HRIR/LICENSE.txt') {
+            if (!(Test-Path "release/$folder/$item")) { throw "Missing $item" }
+          }
           @'
-          FRACTAL RECALL 0.3.0 by Pixel Records
+          FRACTAL RECALL 0.5.0 by Pixel Records
           Windows x64: copy the entire FRACTAL RECALL.vst3 folder to C:\Program Files\Common Files\VST3, then rescan in your DAW.
           The standalone is an audio effect host and requires an input device.
-          This development build is unsigned. Native CI tests and pluginval passed; DAW listening is not certified.
-          Source (AGPLv3): https://github.com/tomislavrupic/FRACTAL-RECALL/releases/tag/v0.3.0
+          This Windows build is unsigned. Back up your existing plug-in before updating.
+          Play audio through the effect and pick Source Harmonics from the plug-in menu.
+          Choose Please Hold, engage Freeze during an echo and drag the vowel pad to play the choir.
+          Source (AGPLv3): https://github.com/tomislavrupic/FRACTAL-RECALL/releases/tag/v0.5.0
           '@ | Set-Content "release/$folder/INSTALL.txt"
           Compress-Archive "release/$folder" "release/$folder.zip"
-          @{version='0.3.0';sourceSHA256='07628ab996040f437520887231ac5bf45b0eba0cd3b7d24a90c864773100f0e6';sha256=(Get-FileHash "release/$folder.zip" -Algorithm SHA256).Hash.ToLower();testsPassed=$true;platform='Windows-x64';pluginval='1.0.4 strictness 5';commit=$env:GITHUB_SHA;run=$env:GITHUB_RUN_ID} | ConvertTo-Json | Set-Content release/windows-validation.json
+          @{version='0.5.0';sourceSHA256='e7436d7f313e250e9f11d98e8e879a6da9cf9c5360602e0fb93c7d0effb3e148';sha256=(Get-FileHash "release/$folder.zip" -Algorithm SHA256).Hash.ToLower();testsPassed=$true;platform='Windows-x64';pluginval='1.0.4 strictness 5';commit=$env:GITHUB_SHA;run=$env:GITHUB_RUN_ID} | ConvertTo-Json | Set-Content release/windows-validation.json
           Copy-Item windows-tests.log,windows-pluginval.log release/
       - uses: actions/upload-artifact@v4
         with:
