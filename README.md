@@ -1,31 +1,27 @@
-# FRACTAL RECALL — public landing and releases
+# FRACTAL RECALL · Source Harmonics
 
-[Visit the landing page and downloads](https://tomislavrupic.github.io/FRACTAL-RECALL/)
+A free stereo delay by Pixel Records. Choose four vowels and let each repeat take the next one. Or freeze an echo and play the choir on the vowel pad.
 
-![FRACTAL RECALL — Every repeat has consequences.](site/assets/banner.jpg)
+[Listen to the two demos](https://tomislavrupic.github.io/FRACTAL-RECALL/#listen) · [Watch the videos](https://tomislavrupic.github.io/FRACTAL-RECALL/#watch) · [Get the plugin](https://tomislavrupic.github.io/FRACTAL-RECALL/#download) · [Release notes and checksums](https://github.com/tomislavrupic/FRACTAL-RECALL/releases/tag/v0.5.0)
 
-Pixel Records' evolving stereo delay. This repository owns the GitHub Pages landing page and release automation. The working audio product remains in the separate FRACTAL RECALL folder; its corresponding AGPLv3 source is attached to each binary release.
+![Direct to Source. No gurus required.](site/assets/source-harmonics.png)
 
-## Local preview
+## Downloads
 
-```sh
-python3 -m http.server 4177 --directory site
-```
+- [Mac 0.5.0](https://github.com/tomislavrupic/FRACTAL-RECALL/releases/download/v0.5.0/FRACTAL-RECALL-0.5.0-macOS-arm64.zip) for Apple Silicon, macOS 12+. AU, VST3 and standalone app. All three are signed, Apple notarized and stapled.
+- [Windows 0.5.0 build in progress](https://github.com/tomislavrupic/FRACTAL-RECALL/actions/runs/51642657643). [Windows 0.3.0](https://github.com/tomislavrupic/FRACTAL-RECALL/releases/download/v0.3.0/FRACTAL-RECALL-0.3.0-Windows-x64.zip) remains available without the new mode.
+- [Complete 0.5.0 plugin source](https://github.com/tomislavrupic/FRACTAL-RECALL/releases/download/v0.5.0/FRACTAL-RECALL-0.5.0-source.zip) including the build instructions, JUCE 8.0.14, HRIR data and license notices.
 
-Publish `site/` with `.github/workflows/pages.yml`. The page is a dependency-free static site. Test desktop/mobile, screenshot switching, dialog keyboard behavior, links and image loading before publishing. `output/playwright/` contains local verification evidence and is not committed.
+This repository contains the landing page and release workflow. The plugin source is attached separately to each binary release under AGPLv3. The automatic GitHub source archives cover this website repository.
 
-## Release
+## Listen
 
-Mac 0.3.0: Apple Silicon macOS12+, AU/VST3 and standalone. Development ad-hoc signature; no notarization. Local DSP/native tests, pluginval and strict auval passed. Corresponding source includes pinned JUCE8.0.14 and HRIR attribution.
+The Source Hotline is a layered performance made with Sound recordings and the FRACTAL RECALL AU. Dry to Mantra compares the same riff at matched levels, first dry and then with one unmodified Source Harmonics preset. All five Hotline patches are included in 0.5.0. The optional Apple preset files are separate release assets.
 
-Windows workflow consumes the release's corresponding-source ZIP, verifies its SHA256, builds and tests on a native Windows x64 runner, and uploads the resulting VST3/standalone package. Windows 0.3.0 x64 is now available: native 83 DSP / 13 processor tests and pluginval 1.0.4 strictness 5 passed in [run 37687466428](https://github.com/tomislavrupic/FRACTAL-RECALL/actions/runs/37687466428). Archive integrity and both AMD64 binaries were independently checked; see `docs/windows-release-verification.json`. A native CI build is not a DAW listening test.
+The two films use the original stereo audio, English captions and poster frames. Full-resolution copies are attached to the release. The native panel screenshot shows the real processor. The campaign illustration and fictional operator artwork were made with image generation tools.
 
-Banner artwork uses built-in image generation, based on the native editor's material/color identity; generation prompt and provenance are in `docs/banner-provenance.json`. Screenshots show the actual native plugin, not generated UI. Page-source license: AGPLv3; third-party notices accompany the plugin downloads.
+## Site maintenance
 
-Windows CI builds the explicit `FractalRecall_VST3`, `FractalRecall_Standalone`, `FractalTests` and `FractalProcessorTests` targets. The local macOS screenshot helper (`FractalPreview`) has a console-style entry point and is intentionally outside the Windows shipping build.
+Serve the static site locally with `python3 -m http.server 4177 --directory site`. Test the players, keyboard navigation, interface zoom and platform links before pushing site changes. The Pages workflow deploys the contents of `site/` from main.
 
-## Notarized Mac plugin release — 27 October 2026
-
-AU/VST3 download: https://github.com/tomislavrupic/FRACTAL-RECALL/releases/download/notarized-2026-10-27/FRACTAL-RECALL-0.3.0-macOS-arm64-Notarized-2026-10-27.zip
-
-This release contains the signed, Apple-notarized plugin bundles with stapled tickets. Standalone apps are not part of this Mac plugin ZIP. Save your session, back up previous copies, install whole bundles and restart/rescan your DAW. Existing Windows downloads and artwork remain available.
+The Windows workflow verifies the corresponding-source archive against its SHA-256 digest and checks the JUCE revision before building the VST3, standalone and both test suites on a Windows x64 runner. The separate Mac preview helper is excluded. See [the Windows workflow](.github/workflows/windows-build.yml).
